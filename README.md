@@ -1,23 +1,23 @@
 # Prueba de Desempeño
 
-Aplicación SPA para la gestión de reservas internos con autenticación basada en roles y backend simulado.
+Aplicación SPA para la gestión de reservas internas con autenticación basada en roles y backend simulado.
 
 ## Descripción
 
 Esta aplicación permite administrar reservas desde una única interfaz:
 - Login de usuario con sesión persistente en `localStorage`
-- Roles diferenciados: `ADMIN` y `USUARIOS`
-- CRUD de reservas: crear, editar, eliminar y ver detalles
-- Filtros de búsqueda y estado, paginación local
-- Modo claro/oscuro con preferencia guardada
+- Roles diferenciados: `admin` y `user`
+- Crear y eliminar reservas
+- Ver todas las reservas para admin o solo las propias para usuarios
+- Backend simulado con `json-server`
 
 ## Tecnologías
 
-- `tailwindcss/vite` como estilo
+- `Vite` para bundling y servidor de desarrollo
+- `Tailwind CSS` para estilos
 - JavaScript moderno con módulos ES
 - `json-server` para backend RESTful simulado
 - `concurrently` para ejecutar frontend y backend en paralelo
-- CSS simple para diseño responsive
 
 ## Instalación
 
@@ -29,7 +29,7 @@ npm install
 
 ## Ejecución
 
-Ejecuta el backend y la app juntos:
+Inicia el servidor de desarrollo y el backend simulado:
 
 ```bash
 npm run dev
@@ -58,18 +58,15 @@ http://localhost:5173
 
 - Autenticación de usuario con validación en `json-server`
 - Roles y permisos:
-  - `ADMIN`: puede ver, crear, editar y eliminar reservas
-  - `USER`: puede ver reservas asignados y modificar solo el estado de sus reservas
-- Búsqueda en tiempo real por nombre o descripción
-- Filtro por estado del proyecto
-- Paginación local de resultados
-- Detalle de proyecto en pantalla dedicada
-- Modo claro/oscuro que se persiste para el usuario
+  - `admin`: puede ver todas las reservas y eliminarlas
+  - `user`: puede ver y crear sus reservas propias
+- El botón `Eliminar` aparece solo para el admin o el dueño de la reserva
+- Las reservas se cargan dinámicamente desde el backend simulado
 
-## Arquitectura del proyecto
+## Estructura del proyecto
 
 ```text
-PerformanceTestJS-PDM3-C5/
+P-Desempeno-JS/
 ├── db.json
 ├── index.html
 ├── package.json
@@ -97,7 +94,6 @@ PerformanceTestJS-PDM3-C5/
 │       └── reservasView.js
 └── vite.config.js
 ```
-
 
 ## Backend simulado
 
