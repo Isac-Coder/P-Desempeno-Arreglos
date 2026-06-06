@@ -1,0 +1,37 @@
+'Errores encontrados y soluciones aplicadas:
+
+1. Ruta /reservas vacía en el router
+   - Problema: La ruta "/reservas" estaba definida con un valor vacío, por lo que no había vista ni navegación para esa página.
+   - Solución: Se agregó la vista `reservasView` al enrutador y se definió la ruta correctamente.
+
+2. Rutas privadas incompletas
+   - Problema: Solo /home estaba protegida. Si un usuario intentaba acceder a /reservas sin autenticarse, no había control.
+   - Solución: Se incluyó "/reservas" en `privateRoutes` y se usa `isAuthenticated()` para redirigir al login.
+
+3. Redirección a /home no actualizaba la vista
+   - Problema: Al detectar sesión activa en / o /login, la URL cambiaba a /home, pero la variable `path` seguía siendo "/".
+   - Solución: Se actualizó `path` a "/home" después de `history.replaceState` para renderizar la vista correcta.
+
+4. Botón de administrador con `onclick="saludar()"`
+   - Problema: El botón del panel administrador llamaba a una función inexistente, provocando error en la consola.
+   - Solución: Se reemplazó por un enlace SPA que usa `data-link` para navegar a /reservas.
+
+5. Vista `reservasView` vacía y función mal nombrada
+   - Problema: El archivo contenía una función `reserbas()` que devolvía HTML vacío.
+   - Solución: Se creó la vista `reservasView` con listado de reservas, formulario de creación y lógica de envío.
+
+6. Manejo de enlaces SPA ausente
+   - Problema: Los enlaces con `data-link` no tenían interceptación global en el router.
+   - Solución: Se añadió `attachLinkHandlers()` en el router para manejar la navegación interna sin recargar.
+
+7. Falla en el controlador de reservas
+   - Problema: `container.innerHTML` estaba asignado dos veces en una misma línea.
+   - Solución: Se simplificó la asignación y se añadió validación para `container` y `user`.
+
+8. Barra lateral incompleta
+   - Problema: El sidebar solo tenía Home y logout, sin acceso directo a Reservas.
+   - Solución: Se añadió el enlace a /reservas y se corrigió el orden de `removeSession()` antes de `navigateTo()`.
+
+9. Validación del build
+   - Problema: El proyecto no había sido compilado tras las correcciones.
+   - Solución: Se instaló dependencias con `npm install` y se verificó `npm run build`, confirmando que la aplicación compila correctamente.
